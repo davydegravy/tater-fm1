@@ -17,11 +17,12 @@ echo, lessons loaded with no reflash.
 
 ## Where it stands
 
-The first fit runs a five-step control lesson on the SLOOP 2.8.5 emulator. A learner can start the packed lesson
-on the simulated FM-1 and finish it disconnected, or let the computer present each card. The kit includes the
-shared card and gesture code, a packer with the Google Sans lesson font, and a computer-led player. The full
-Teachie Beachie course, including “Hello,” is still being adapted. [SLOOP 2.8.5 fit](https://github.com/davydegravy/tater-sloop2/tree/stage4/start-card)
-· [Kit work list](docs/BUILDING-TATER.md) · [First-test brief](docs/first-test/SLOOP-2.8.5.md)
+The first fit plays “Hello,” the opening Teachie Beachie lesson, on the SLOOP 2.8.5 emulator. It loads a
+four-track song, waits for four bars of actual playback, plays melodies and listens for the learner to echo
+them. The same lesson runs disconnected or with the computer leading. The kit also plays the original
+five-step control test. The other Teachie Beachie lessons are still being fitted.
+[Screens, song and tests](https://github.com/davydegravy/tater-sloop2/blob/hello/lesson-one/port/HELLO-RESULTS.md) ·
+[Kit work list](docs/BUILDING-TATER.md)
 
 ## How to use it
 
