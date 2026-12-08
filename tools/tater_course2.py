@@ -5,17 +5,18 @@ import struct
 import zlib
 
 from tater_pack import FONT, validate_fonts
-from tater_scene import compile_step_scene, read_authored_lesson, validate_scene
-from tater_sequence import compile_behavior, validate_behavior
+from tater_scene import compile_step_scene, read_authored_lesson, scene_version, validate_scene
+from tater_sequence import compile_behavior, validate_behavior, validate_behavior3
 
 HEADER = struct.Struct("<4sB11sIIII")
 RESERVE = 1024
 
 
-def course_image(paths, song, fit):
+def course_image(paths, song, fit, *, words=None):
     lessons = [read_authored_lesson(Path(path)) for path in paths]
     if not 1 <= len(lessons) <= 63:
         raise ValueError("course needs between 1 and 63 lessons")
+    version = 2
     payload = bytearray(10 + 2 * len(lessons))
     for index, (number, title, phrases, steps) in enumerate(lessons):
         if number != index + 1 or not 1 <= len(steps) <= 127:
@@ -26,8 +27,15 @@ def course_image(paths, song, fit):
         payload.extend(bytes((number, len(steps))) + title.encode("ascii") + b"\0")
         for step, fields in enumerate(steps, 1):
             try:
-                behavior = compile_behavior(fields, phrases)
+                behavior = compile_behavior(fields, phrases, words=words)
                 scene = compile_step_scene(fields)
+                version = max(version, scene_version(scene))
+                if version == 2:
+                    try:
+                        validate_behavior(behavior)
+                    except ValueError:
+                        validate_behavior3(behavior)
+                        version = 3
                 payload.extend(struct.pack("<HB", 3 + len(behavior) + len(scene), len(behavior)))
                 payload.extend(behavior)
                 payload.extend(scene)
@@ -36,7 +44,7 @@ def course_image(paths, song, fit):
     font = FONT.read_bytes()
     if len(payload)>65535:
         raise ValueError("lesson directory exceeds 65535 bytes")
-    struct.pack_into("<4sHBBH", payload, 0, b"T2C2", len(payload), len(lessons), 0, len(font))
+    struct.pack_into("<4sHBBH", payload, 0, b"T2C2" if version == 2 else b"T2C3", len(payload), len(lessons), 0, len(font))
     payload.extend(font)
     payload.extend(song)
     progress_at = len(payload)
@@ -49,7 +57,7 @@ def course_image(paths, song, fit):
     return image
 
 
-def parse_course(image):
+def parse_course(image, *, fit_behavior=None):
     if len(image) < HEADER.size:
         raise ValueError("incomplete course")
     magic, version, fit, size, crc, at, reserve = HEADER.unpack_from(image)
@@ -58,16 +66,16 @@ def parse_course(image):
             or at + RESERVE != size or reserve != RESERVE or content[at:] != b"\xff"*RESERVE
             or crc != zlib.crc32(content)):
         raise ValueError("invalid course header or checksum")
-    return parse_content(content[:at])
+    return parse_content(content[:at], fit_behavior=fit_behavior)
 
 
-def parse_content(content):
+def parse_content(content, *, fit_behavior=None):
     if len(content)<12:
         raise ValueError("incomplete course directory")
     magic, font_at, count, reserved, font_len = struct.unpack_from("<4sHBBH", content)
     first = 10 + 2 * count
     song_at = font_at + font_len
-    if (magic != b"T2C2" or not 1<=count<=63 or reserved or first>font_at or song_at>len(content)):
+    if (magic not in (b"T2C2", b"T2C3") or not 1<=count<=63 or reserved or first>font_at or song_at>len(content)):
         raise ValueError("invalid sequence directory")
     offsets = struct.unpack_from(f"<{count}H",content,10) + (font_at,)
     if offsets[0]!=first:
@@ -91,8 +99,10 @@ def parse_content(content):
                 raise ValueError("invalid step bounds")
             split=pos+3+beh_len
             behavior,scene=content[pos+3:split],content[split:pos+length]
-            validate_behavior(behavior)
-            validate_scene(scene)
+            (validate_behavior if magic == b"T2C2" else validate_behavior3)(behavior)
+            if magic == b"T2C3" and fit_behavior:
+                fit_behavior(behavior)
+            validate_scene(scene,version=magic[3]-48)
             steps.append((behavior,scene))
             pos+=length
         if pos!=end:

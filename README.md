@@ -19,8 +19,10 @@ echo, lessons loaded with no reflash.
 
 The first fit plays “Hello,” the opening Teachie Beachie lesson, on the SLOOP 2.8.5 emulator. It loads a
 four-track song, waits for four bars of actual playback, plays melodies and listens for the learner to echo
-them. The same lesson runs disconnected or with the computer leading. The kit also plays the original
-five-step control test. The other Teachie Beachie lessons are still being fitted.
+them. The same lesson runs disconnected or with the computer leading. The first fit also includes the original
+five-step control test and the box-4 piano-roll exercise from lesson 8. Its knob frame follows the number
+SLOOP shows under NOTE. The remaining course lessons and the first physical trial are pending.
+[Piano-roll test](https://github.com/davydegravy/tater-sloop2/blob/dial/note-check/port/NOTE-DIAL-RESULTS.md) ·
 [Screens, song and tests](https://github.com/davydegravy/tater-sloop2/blob/hello/lesson-one/port/HELLO-RESULTS.md) ·
 [Kit work list](docs/BUILDING-TATER.md)
 
