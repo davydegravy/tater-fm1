@@ -17,12 +17,11 @@ echo, lessons loaded with no reflash.
 
 ## Where it stands
 
-**Set up on 2026-12-07. Not built yet.** This repository holds the design, the guides an AI works from, and Teachie
-Beachie's own player and tools as the worked example (`reference/`). The player has not yet been taken out of SLOOP 3
-into a form any firmware can use: [docs/BUILDING-TATER.md](docs/BUILDING-TATER.md) is that work list. The first
-firmware it is fitted to is SLOOP 2.8.5 ([docs/first-test/SLOOP-2.8.5.md](docs/first-test/SLOOP-2.8.5.md)). The assistant
-doing that first writes its questions into
-[docs/first-test/QUESTIONS-BEFORE-STARTING.md](docs/first-test/QUESTIONS-BEFORE-STARTING.md).
+The first fit runs a five-step control lesson on the SLOOP 2.8.5 emulator. A learner can start the packed lesson
+on the simulated FM-1 and finish it disconnected, or let the computer present each card. The kit includes the
+shared card and gesture code, a packer with the Google Sans lesson font, and a computer-led player. The full
+Teachie Beachie course, including “Hello,” is still being adapted. [SLOOP 2.8.5 fit](https://github.com/davydegravy/tater-sloop2/tree/stage4/start-card)
+· [Kit work list](docs/BUILDING-TATER.md) · [First-test brief](docs/first-test/SLOOP-2.8.5.md)
 
 ## How to use it
 
