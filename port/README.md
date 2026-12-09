@@ -1,7 +1,8 @@
 # port/: the record of one fitting
 
-Empty in the kit. In a fitted copy, the assistant writes these as the fitting goes (`docs/FITTING.md`), so that
-anyone, or another assistant, can pick the work up from the files alone.
+Each firmware keeps its own teaching vocabulary and device integration in `port/`. For **SLOOP 2.8.5**, see the [working fit](https://github.com/davydegravy/tater-sloop2/tree/main/port), its [lesson vocabulary](https://github.com/davydegravy/tater-sloop2/blob/main/port/WORDS.md) and [tested course](https://github.com/davydegravy/tater-sloop2/blob/main/port/COURSE-RESULTS.md).
+
+For a new firmware, follow the [fitting guide](../docs/FITTING.md) and create the following files in your copy as you work.
 
 | File | What it holds | Written in |
 |---|---|---|
