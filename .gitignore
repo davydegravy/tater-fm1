@@ -10,5 +10,11 @@ __pycache__/
 *.pyc
 .DS_Store
 
+# Local output from compiling the C course reader
+*.o
+*.dSYM/
+/a.out
+/tests/read_course
+
 # Backups of an FM-1 (they can hold a person's own music)
 backups/
