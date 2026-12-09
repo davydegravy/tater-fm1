@@ -1,5 +1,7 @@
 # Writing lessons
 
+Writing for SLOOP 2.8.5? Its [first-lesson walkthrough](https://github.com/davydegravy/tater-sloop2/blob/main/port/CREATE-A-LESSON.md) takes you from a Markdown file to a playable lesson, with optional credits and YouTube links. The rest of this guide covers the format shared across firmware.
+
 For the assistant, working with a lesson maker in a fitted copy. A lesson is one text file. Writing or changing one
 needs no programming and no new firmware.
 
