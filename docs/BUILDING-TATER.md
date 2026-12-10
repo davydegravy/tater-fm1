@@ -1,6 +1,6 @@
 # Building TATER itself
 
-TATER has a working fit for **SLOOP 2.8.5**. Its firmware runs on the FM-1. The first course, **Learn How to Make a Song** (Teachie Beachie), has 30 lessons. All 30 reached their completion screens in the FM-1 emulator, once with USB connected and again with USB unplugged. Testing on physical FM-1 hardware has begun. The full-course result is from the emulator.
+TATER has a working integration for **SLOOP 2.8.5**. Its firmware runs on the FM-1. Lesson playback has been tested in the FM-1 emulator, both with and without a USB connection. Testing on physical FM-1 hardware has begun.
 
 | If you want to… | Start here |
 | --- | --- |
