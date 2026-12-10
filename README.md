@@ -2,17 +2,17 @@
 
 **TATER** stands for **Tutorial Authoring Toolkit and Execution Runtime**. It lets people write interactive music lessons that run on the M-VAVE FM-1 itself. A lesson can show a card over the instrument, light the next button, play a phrase, and wait for the learner to play it back.
 
-## Where it stands
+## Get started with TATER
 
-**TATER for SLOOP 2.8.5 is built and running on the FM-1.** The first course, **Learn How to Make a Song · 30 lessons (Teachie Beachie)**, goes from programming a drum beat to arranging and saving a song. Once the lessons are on the instrument, you can unplug USB and keep playing.
-
-All 30 lessons reached their completion screens in the emulator, both with USB connected and unplugged. Physical FM-1 testing is underway. The [playthrough results](https://github.com/davydegravy/tater-sloop2/blob/main/port/COURSE-RESULTS.md) describe exactly what was checked. The kit and the SLOOP build are currently private, so their GitHub links require access.
+On **SLOOP 2.8.5**, you can take lessons on your FM-1 or write your own. The first course, **Learn How to Make a Song · 30 lessons (Teachie Beachie)**, takes you from programming a drum beat to arranging and saving your own song. Once you’ve sent the lessons to your FM-1, you can unplug USB and play through them on the instrument.
 
 | What you want to do | Where to start |
 | --- | --- |
 | Try the lessons on SLOOP 2.8.5 | Follow the [installer guide](https://github.com/davydegravy/tater-sloop2/blob/main/port/INSTALL-PAGE.md). On a fresh FM-1, install the fitted firmware, then send a lesson pack. |
 | Create a SLOOP lesson | Follow [Write your first lesson](https://github.com/davydegravy/tater-sloop2/blob/main/port/CREATE-A-LESSON.md). Write one exercise or a whole course in Markdown, add optional author credits and YouTube links, and send it without reinstalling the firmware. |
 | Bring TATER to a different firmware | Start with this kit and the [fitting guide](docs/FITTING.md). SLOOP 2.8.5 is the first working fit. Other firmware needs its own integration. |
+
+The SLOOP build and guides are in a private repository and require access. The [playthrough results](https://github.com/davydegravy/tater-sloop2/blob/main/port/COURSE-RESULTS.md) document the emulator checks for all 30 lessons.
 
 ## Inside the kit
 
@@ -30,7 +30,7 @@ python3 -B -m unittest discover -s tests
 2. Open the copy with a coding assistant and ask it to fit TATER to the firmware’s source repository. [AGENTS.md](AGENTS.md) and the [fitting guide](docs/FITTING.md) walk through the process, starting with an unchanged build.
 3. Connect the player to that firmware’s screen, controls, sound and storage. Measure [flash space and memory](docs/ROOM.md) on the target and test a small lesson before writing a course.
 
-You need firmware source under a license that permits changes, room for the player, and a place on the FM-1 to store lessons. The [kit status and remaining work](docs/BUILDING-TATER.md) explain which pieces you can reuse and which depend on your firmware.
+You need firmware source under a license that permits changes, room for the player, and a place on the FM-1 to store lessons. See [Building TATER](docs/BUILDING-TATER.md) for the shared player and tools you can reuse and the pieces you’ll need to connect to your firmware.
 
 ## The guides
 
