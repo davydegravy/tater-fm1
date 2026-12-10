@@ -29,14 +29,3 @@ Keep a Git remote for the kit in each fitted repository so shared improvements c
 The [Markdown reader](../tools/tater_author.py) preserves the order of a step's fields, including repeated hints. The [scene compiler](../tools/tater_course_scenes.py) lays out the main screen, each hint and each answer reply separately. A corner strip records its [bounds](../player/scene.h) so the instrument can keep drawing around it.
 
 The full-course format, C4, retains the lesson directory, two font offsets and firmware-specific resource used by the earlier C2 and C3 formats. Each step stores its length, kind and flags, followed by tagged fields with lengths. The fit supplies the instructions for actions such as placing a kick. It checks each instruction against the pages, controls, tracks and storage it supports before executing a setup. The transfer also identifies the intended fit. See the [course writer](../tools/tater_course_stream.py) and [C directory reader](../player/course4_stream.h).
-
-## What to prove on the next firmware
-
-The second fit is still open. Select an actual firmware, follow the [fitting stages](FITTING.md) from a fresh copy, and record which steps require information the kit does not yet give a maintainer.
-
-1. **Connect a small lesson first.** Show one card, react to a real control, then save and reload a pack. Measure flash and RAM on the target. The [SLOOP measurements](https://github.com/davydegravy/tater-sloop2/blob/main/port/ROOM.md) are evidence for that build only.
-2. **Bind and test the firmware's own controls.** For example, a knob step should advance when the displayed dial reaches its target. Use the [knob rules](HOOKS.md) and the [SLOOP dial test](https://github.com/davydegravy/tater-sloop2/blob/main/port/NOTE-DIAL-RESULTS.md) when writing the new fit's checks.
-3. **Compare both ways of taking the lesson.** Exercise hints, “show me,” musical timing and the final screen on the standalone and computer-led paths. Check display, sound, lights and storage on the target. Keep the USB protocol and installer checks specific to that firmware.
-4. **Bring reusable work back to the kit.** When two real targets need the same behavior, update the shared code, tests and guides together. Keep the original Teachie Beachie reference intact. Preserve its license notices and credits and those of the target firmware.
-
-The owner decides changes to the framework's [design](DESIGN.md) and which firmware features may be removed to make room. Follow the repository's [working instructions](../AGENTS.md) when implementing a fit.
