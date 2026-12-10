@@ -8,19 +8,17 @@
 
 ## What is TATER?
 
-The M-VAVE FM-1 is a ridiculously fun little instrument. And thanks to a prolific community of firmware developers, it's also a ridiculously large number of different instruments.
+TATER is an open-source framework for creating, sharing, and taking interactive music lessons directly on the M-VAVE FM-1. It provides a lesson player that can be integrated into different firmwares and a set of tools that make it easy for anyone to create and distribute lessons.
+
+The FM-1 is a ridiculously fun little instrument. And thanks to a prolific community of firmware developers, it's also a ridiculously large number of different instruments.
 
 The problem is figuring out how to play all of them.
 
-TATER is an open-source framework that lets the FM-1 teach you how to use itself.
+TATER lessons run within the firmware itself, on the FM-1. Lessons can display instructions alongside the firmware's interface, light up buttons and keys, guide knob adjustments, and provide feedback based on what you're doing. TATER knows when you've pressed a button, adjusted a knob, or successfully completed a step.
 
-Instead of reading a manual or repeatedly pausing a YouTube video to figure out which button someone just pressed, you can take interactive lessons directly on your FM-1.
+On supported firmwares, lesson creators can include music they've made as part of a lesson. You could start with someone else's beat or a partially finished song, learn how it was put together, jam along with it, or add your own parts.
 
-The screen explains what to do. Buttons light up. Knobs show you how far to turn them. The instrument waits for you to figure things out, gives you hints if you get stuck, and knows when you've got it right.
-
-It can even play something and ask you to play it back.
-
-You're making music the whole time. And when the lesson is over, you're already inside the instrument you've been learning. Keep playing.
+When the lesson is over, you can keep playing, experiment with what you've learned, and make something of your own.
 
 ## The taters
 
