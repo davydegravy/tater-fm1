@@ -1,22 +1,28 @@
 # TATER for the FM-1
 
-**TATER** stands for **Tutorial Authoring Toolkit and Execution Runtime**. It lets people write interactive music lessons that run on the M-VAVE FM-1 itself. A lesson can show a card over the instrument, light the next button, play a phrase, and wait for the learner to play it back.
+**TATER** (Tutorial Authoring Toolkit and Execution Runtime) is a framework for creating and taking interactive music lessons on the M-VAVE FM-1. A lesson can light a button, ask you to play a phrase, and listen for your answer while you use the instrument.
+
+Different FM-1 firmwares can use the same lesson player and authoring tools. Each firmware connects the player to its own controls, sounds, and screens. Once that connection is in place, anyone can write and share lessons for that firmware.
 
 ## Get started with TATER
 
-On **SLOOP 2.8.5**, you can take lessons on your FM-1 or write your own. The first course, **Learn How to Make a Song · 30 lessons (Teachie Beachie)**, takes you from programming a drum beat to arranging and saving your own song. Once you’ve sent the lessons to your FM-1, you can unplug USB and play through them on the instrument.
+- **Take a lesson.** Choose a [firmware build](#first-firmware-build), install it, and send a lesson pack over USB. Then unplug and play through the lessons on the FM-1.
+- **Teach something you know.** Start with one musical idea and [write a lesson in Markdown](docs/LESSONS.md). Use the controls your firmware supports, add optional credits or a video link, and share the pack. New lessons can be sent without reinstalling firmware.
+- **Bring lessons to your firmware.** Use this repository as a template and [connect the player to your firmware](#fit-tater-to-another-firmware).
 
-| What you want to do | Where to start |
-| --- | --- |
-| Try the lessons on SLOOP 2.8.5 | Follow the [installer guide](https://github.com/davydegravy/tater-sloop2/blob/main/port/INSTALL-PAGE.md). On a fresh FM-1, install the fitted firmware, then send a lesson pack. |
-| Create a SLOOP lesson | Follow [Write your first lesson](https://github.com/davydegravy/tater-sloop2/blob/main/port/CREATE-A-LESSON.md). Write one exercise or a whole course in Markdown, add optional author credits and YouTube links, and send it without reinstalling the firmware. |
-| Bring TATER to a different firmware | Start with this kit and the [fitting guide](docs/FITTING.md). SLOOP 2.8.5 is the first working fit. Other firmware needs its own integration. |
+## First firmware build
 
-The SLOOP build and guides are in a private repository and require access. The [playthrough results](https://github.com/davydegravy/tater-sloop2/blob/main/port/COURSE-RESULTS.md) document the emulator checks for all 30 lessons.
+**[TATER for SLOOP 2.8.5](https://github.com/davydegravy/tater-sloop2)** includes the first course, **Learn How to Make a Song · 30 lessons (Teachie Beachie)**. You start by programming a drum beat and finish by arranging and saving your own song.
+
+- [Install TATER for SLOOP 2.8.5 and send the lessons](https://github.com/davydegravy/tater-sloop2/blob/main/port/INSTALL-PAGE.md)
+- [Write your first SLOOP lesson](https://github.com/davydegravy/tater-sloop2/blob/main/port/CREATE-A-LESSON.md)
+- [See the playthrough results for all 30 lessons](https://github.com/davydegravy/tater-sloop2/blob/main/port/COURSE-RESULTS.md)
+
+The build and its guides are in a private repository and require access. This build uses [SLOOP 2.8.5](https://github.com/isod89/sloop-fm1/tree/v2.8.5), built on [Felucca](https://github.com/hugelton/Felucca). TATER grew out of [Teachie Beachie](https://github.com/davydegravy/teachie-beachie-fm1) on [SLOOP 3](https://github.com/isod89/sloop3-fm1). The [reference files](reference/README.md) preserve that original example.
 
 ## Inside the kit
 
-The [player](player/) contains shared C code for reading course data, matching gestures and playing sequences. The [tools](tools/) read lesson files, lay out text and outlined controls with the bundled font, and encode course data. The [SLOOP 2.8.5 repository](https://github.com/davydegravy/tater-sloop2) adds SLOOP’s musical actions, screen and button handling, storage, build workflow, installer, and the 30 lesson sources.
+The [player](player/) reads course data, recognizes the learner’s actions, and plays musical sequences. The [tools](tools/) turn Markdown lessons into packs and lay out text and outlined controls for the FM-1 display.
 
 To check the shared components on a computer, run this command from the repository root.
 
@@ -42,7 +48,5 @@ You need firmware source under a license that permits changes, room for the play
 | [Writing lessons](docs/LESSONS.md) | The common lesson format and how each firmware defines its teaching vocabulary |
 
 ## License and credit
-
-TATER grew out of [Teachie Beachie](https://github.com/davydegravy/teachie-beachie-fm1) on [SLOOP 3](https://github.com/isod89/sloop3-fm1). The [reference files](reference/README.md) preserve that original example. The first TATER build uses [SLOOP 2.8.5](https://github.com/isod89/sloop-fm1/tree/v2.8.5), built on [Felucca](https://github.com/hugelton/Felucca).
 
 The project code is licensed under [GPL-3.0](LICENSE). The [bundled Google Sans lesson font](tools/assets/fonts/OFL.txt) has its own license. TATER is an independent project, unaffiliated with M-VAVE and the upstream firmware projects.
