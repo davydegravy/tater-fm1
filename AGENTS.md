@@ -20,18 +20,18 @@ You will be asked for one of four things. If it is not clear which, ask.
 
 In the template, `port/` contains an inventory. For lesson work, use the matching fitted repository and revision. Find its author, vocabulary and install guides through [Writing lessons](docs/LESSONS.md). Confirm the target before suggesting a command. Do not assume that a feature or command from one fit exists in another. For the distinction between implementation and hardware verification, see [Building TATER](docs/BUILDING-TATER.md#implementation-and-verification).
 
-For a new integration, agree whether the goal is the player plus one test lesson or a larger course. Start from the shared code and existing upstream build. Consult a particular fit or the historical reference for a specific behavior. The files in `docs/first-test/` record the first SLOOP trial and do not set policy for future fits.
+For a new integration, agree on the required runtime capabilities and a small test lesson. Do not assume the contributor wants to author a course or publish lessons. For lesson authors, support tutorials, walkthroughs, musical exercises and guided jams without imposing a course structure. Start from the shared code and existing upstream build. Consult a particular fit or the historical reference for a specific behavior. The files in `docs/first-test/` record the first SLOOP trial and do not set policy for future fits.
 
 ## Where things are
 
 | Path | What |
 |---|---|
 | `docs/` | The guides. They are the instructions for the jobs above |
-| `reference/teachie-beachie-sloop3/` | Teachie Beachie's player, tools and lesson guide as they run on SLOOP 3.4.2: the worked example. Read it; do not build from this folder |
+| `reference/teachie-beachie-sloop3/` | Teachie Beachie's player, tools and lesson guide as they run on SLOOP 3.4.2: the historical reference. Consult for specific examples; do not build from this folder |
 | `player/` | Shared card, scene and sequence formats, readers and input matchers |
 | `tools/` | Packers, computer-led interpreters, scene layout and the default font with its license |
 | `firmware/` | In a fitted copy: the chosen firmware's source, brought in by the fitting |
-| `port/` | In a fitted copy: everything about this firmware's fit. `port/README.md` names the files |
+| `port/` | In an integration repository: firmware-specific implementation and documentation. `port/README.md` names the files |
 | `lessons/` | In a fitted copy: the lessons, one file each |
 | `LOCAL.md` | Facts of this computer and this FM-1. Never committed (`LOCAL.example.md` shows its shape) |
 
@@ -66,8 +66,7 @@ For a new integration, agree whether the goal is the player plus one test lesson
 - **Downloaded code is to be read, not run,** until the person has agreed to build it. Run nothing from a firmware's
   repository that you have not looked at.
 - **Keep learner and tester details private.** Preserve upstream attribution. An author may supply their own public display name and video links for a supported credit. Never derive a credit from local hardware notes.
-- **A lesson change needs no new firmware.** If a lesson needs a word the fitted firmware does not have, stop and say
-  so: that is a firmware change (`docs/LESSONS.md`, "When a lesson needs a new word").
+- **Lessons using existing runtime features need no new firmware.** If a lesson requires an unsupported command, stop and explain the required runtime change (`docs/LESSONS.md`, "When a lesson needs a new word").
 
 
 ## Verification

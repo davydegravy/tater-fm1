@@ -24,7 +24,7 @@ When the lesson is over, you can keep playing, experiment with what you've learn
 
 A tater is an existing FM-1 firmware with the TATER lesson player built in.
 
-Install the firmware once, then add new lessons over USB whenever you like. Unplug your FM-1 and take your lessons wherever you go.
+Install the firmware once, then add compatible lessons over USB without reflashing. A lesson that requires new runtime features may need a firmware update. Unplug your FM-1 and take your lessons wherever you go.
 
 - [TATER for SLOOP 2.8.5](https://github.com/davydegravy/tater-sloop2)
 - TATER for CoralFlower *(currently in development)*
@@ -51,7 +51,7 @@ You can make an interactive companion lesson for your videos and put an installa
 
 Your viewers can watch you make something, then pick up their FM-1 and learn how to make it themselves.
 
-Your lesson can include your name, credits and a link back to your original video.
+On supported firmwares, your lesson can include your name, credits and a link back to your original video.
 
 ## Bring TATER to another firmware
 

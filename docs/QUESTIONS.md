@@ -1,9 +1,12 @@
-# The questions
+# Firmware integration questions
 
-For the assistant. This is the talk you have with the person before and during a fitting. Its answers go into
-`port/ANSWERS.md`, in their own words, with the date.
+These questions establish the decisions needed to bring TATER to a firmware. Record the answers in `port/ANSWERS.md` with dates. A working integration with a small test lesson is a valid contribution; writing or publishing a course is optional.
+
+If you are working with a coding assistant, it should establish the answers it can from the firmware source and build results before asking you.
 
 ## How to ask
+
+Guidance for coding assistants:
 
 - **One question at a time.** Wait for the answer before the next.
 - **Homework first.** Each question below says what to find out yourself before asking. Never ask what the
@@ -21,12 +24,10 @@ For the assistant. This is the talk you have with the person before and during a
 and say so if there is no source, or if the license does not allow changing and sharing it.
 *Recommend:* the latest full release, not a beta, unless they are sure.
 
-**2. Who are the lessons for?**
-A kid with a parent beside them, an adult beginner, someone who knows grooveboxes but not this one, yourself?
-*Why:* it sets the words, the pace and how much is explained. *Write down:* the answer as given, without a name or an
-age.
+**2. What is the scope of this integration?**
+A basic working integration with one test lesson, or additional features requested by lesson authors? If the contributor also wants to author lessons, ask about the intended audience. Otherwise, skip that question.
 
-**3. What should a learner be able to do at the end?**
+**3. What should the test lesson verify?**
 For an integration alone, choose one observable action and a clear result. For a course, ask for its learning goals ("make a beat", "save a song", "design a sound").
 *Homework:* read the firmware's manual first, so you can offer a list to pick from.
 *Why:* it decides which pages the lessons visit, and so which words the fit needs at level 3.
@@ -63,15 +64,13 @@ The fitted firmware's name, and the words of the card a learner sees first ("Rea
 
 ## Before the lessons
 
-For a port-only contribution, answer these questions for the test lesson. A course and a public installer are optional.
+For an integration-only contribution, answer questions 10 and 11 only if the test lesson needs them. Establish safe handling of existing music (12) and the intended distribution method (13) for every integration. Lesson authoring, a course and a public web installer are optional.
 
 **10. New lessons, or lessons brought from somewhere?**
-If brought (Teachie Beachie's, for one): which, and may their words change where the firmware differs?
+If adapting existing lessons: which ones, and may their steps change where the firmware differs? Preserve the author's credits and check the applicable permissions.
 
 **11. What music do the lessons use?**
-One song written for the lessons, the firmware's own demo, or the learner's own? One song for a whole course makes
-the lessons easy to check.
-*Rule:* the assistant teaches; it does not compose the person's music for them unless asked.
+Music supplied by the author, an existing jam, a demo, or the learner's own music? A test lesson may not need any musical resource. Ask before creating or changing the author's music.
 
 **12. What may a lesson do to the learner's own music?**
 *Homework:* find where the firmware keeps a person's work (a working loop, sections, projects), what a lesson's setup
@@ -80,7 +79,7 @@ the install page, or must it be kept? *Say* what keeping it would cost. A firmwa
 no projects has nowhere else to put it.
 
 **13. How will it be shared?**
-Private, or public with an install page? Who answers when someone reports a problem?
+Private development, or public sharing through a repository, command-line sender or web installer? Who maintains the integration and handles reports?
 *Say:* a public page needs the license named and the source reachable.
 
 ## The shape of `port/ANSWERS.md`
@@ -92,8 +91,8 @@ Private, or public with an install page? Who answers when someone reports a prob
 2026-12-08. "SLOOP 2.8.5, the last full release."
 Found: isod89/sloop-fm1, tag v2.8.5, GPL-3.0-only, builds with ./build.sh.
 
-## 2. Who the lessons are for
-2026-12-08. "A kid, with a parent typing."
+## 2. Scope
+2026-12-08. "A working integration with one test lesson."
 ```
 
 One heading per question, the date, their words in quotation marks, then what you found or did because of it. When an

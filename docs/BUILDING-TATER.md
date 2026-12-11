@@ -1,25 +1,27 @@
 # Building TATER itself
 
-Use this repository when changing code shared by firmware integrations. To fit the kit to another firmware, start with [Fitting TATER](FITTING.md). To make a lesson for an existing fit, start with [Writing lessons](LESSONS.md).
+Use this repository when changing code shared by firmware integrations. To bring TATER to another firmware, start with [Fitting TATER](FITTING.md). To make a lesson for an existing integration, start with [Writing lessons](LESSONS.md).
 
 ## Implementation and verification
 
-The kit contains runnable tools and shared player components. The hardware-facing behavior is implemented in each fit. Keep its supported features, release status and hardware results with that firmware. When documenting a fit, distinguish a feature present in code, a tested native build, a packaged target run in an emulator and an observed result on a physical FM-1. Record the revision and test scope. A host test of a USB message handler does not establish physical USB or flash behavior.
+The framework contains runnable tools and shared player components. Each firmware integration implements its own hardware-facing behavior and documents its supported features, release status and hardware test results. When documenting a fit, distinguish a feature present in code, a tested native build, a packaged target run in an emulator and an observed result on a physical FM-1. Record the revision and test scope. A host test of a USB message handler does not establish physical USB or flash behavior.
 
 ## What belongs in each repository
 
-This repository contains reusable C player code in [player/](../player/), Python authoring and playback tools in [tools/](../tools/), and the [Teachie Beachie reference](../reference/README.md). Each fit owns its firmware bindings, supported lesson vocabulary, wire protocol, storage, build and device tests. Build a lesson pack in the repository for the firmware that will receive it.
+This repository contains reusable C player code in [player/](../player/), Python authoring and playback tools in [tools/](../tools/), and the [Teachie Beachie reference](../reference/README.md). Each firmware integration owns its hardware bindings, supported lesson commands, wire protocol, storage, build and device tests. Build a lesson pack in the repository for the firmware that will receive it.
 
-| Shared by fits | Supplied by each firmware |
+| Shared framework | Supplied by each firmware integration |
 | --- | --- |
 | Reading numbered steps, hints and replies from Markdown | Names and meanings of the instrument's tracks, pages, dials, effects and musical actions |
 | Layout of cards, strips and outlined controls using the bundled [lesson font](../tools/assets/fonts/) | Drawing the result on its display, reading controls and setting panel lights |
 | Course records, scene bounds, gesture matching and sequencing | Playing notes, observing the musical clock, checking a lesson's conditions and setting up its song |
 | Encoding and reading the lesson directory and its tagged fields | Finding storage, remembering progress, fitting the player into flash and RAM, and transferring lessons safely |
 
-Keep a Git remote for the kit in a fitted repository so shared improvements can travel between them. Checks that depend on a particular instrument’s musical state belong in that fit.
+Keep a Git remote for the shared framework in each integration repository so improvements can travel between them. Checks that depend on a particular instrument’s musical state belong in its integration.
 
 ## How a full course is stored
+
+The shared tools support several lesson-pack formats. The following describes the C4 course format and the smaller card format; integrations choose the format their runtime supports.
 
 The [Markdown reader](../tools/tater_author.py) preserves the order of a step's fields, including repeated hints. The [scene compiler](../tools/tater_course_scenes.py) lays out the main screen, each hint and each answer reply separately. A corner strip records its [bounds](../player/scene.h) so the instrument can keep drawing around it.
 

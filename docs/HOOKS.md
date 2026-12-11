@@ -1,7 +1,6 @@
-# The hooks
+# Firmware hooks
 
-What the lesson player needs from a firmware. Fitting a firmware means filling in this list, in a file of the fit's
-own, with as few lines in the firmware's own files as possible.
+This guide describes the interfaces between a firmware and TATER's lesson player. Implement the necessary hooks in the firmware integration, keeping changes to upstream firmware files small and identifiable.
 
 The hook names below describe what a fit supplies. The [shared player headers](../player/) and the [SLOOP 2.8.5 integration](https://github.com/davydegravy/tater-sloop2/blob/main/port/SEAMS.md) show the working interfaces. Other firmwares may group these calls differently.
 
@@ -12,19 +11,19 @@ Choose the hooks needed by the test lesson. Treat standalone playback, computer-
 | Hook | What it does | Where it goes in a firmware |
 |---|---|---|
 | **Draw** | The player draws a card, a strip or a reply over the live page | With a framebuffer, composite before sending it. With a display that accepts rectangles, protect the overlay from stock fills and blits, including partial overlaps. Restore newly exposed pixels when it moves or closes. |
-| **Redraw, please** | The player asks for the screen to be drawn again (a new step, a frame that filled) | The firmware's own "this page changed" flag |
+| **Request redraw** | The player asks for the screen to be drawn again (a new step, a frame that filled) | The firmware's own "this page changed" flag |
 | **Text** | Draw a line of words in the lessons' font at a place, in a color; say how wide a line would be | The firmware's own drawing code, with the lessons' font read from the pack |
-| **A press** | The firmware tells the player of each button down and up, each key down and up, each knob click and its direction, **before acting on it.** The player answers "mine" or "yours": a button a lesson takes for itself (an answer on `[OCT+]`, a silent key) is not acted on | Where the firmware first learns of each |
-| **Held** | The player asks whether a button or key is down now (for a framed name that fills while held) | The firmware's own table of what is held |
-| **Do it** | The player presses a button, turns a knob or plays a key as if the learner had ("show me", and the setup's moves) | The same place the firmware's own reading feeds |
+| **Input event** | The firmware tells the player of each button down and up, each key down and up, each knob click and its direction, **before acting on it.** The player answers "mine" or "yours": a button a lesson takes for itself (an answer on `[OCT+]`, a silent key) is not acted on | Where the firmware first learns of each |
+| **Held input state** | The player asks whether a button or key is down now (for a framed name that fills while held) | The firmware's own table of what is held |
+| **Demonstrate input** | The player presses a button, turns a knob or plays a key as if the learner had ("show me", and the setup's moves) | The same place the firmware's own reading feeds |
 | **Lights** | The player sets a light under a button or key: off, dim, on, blinking. When the lesson lets go, the firmware's own lights come back | Where the firmware sets its lights, with the player's on top |
-| **A tick** | Called once each round of the main loop, with the time. Everything the player does happens here | The main loop |
-| **The pack** | Where the lesson pack is in the flash and how long it is, readable in place. Nothing when there is none | The firmware's sample or file storage; the pack starts with its own mark |
-| **Remember** | Store and recover the progress promised by this fit, such as the selected lesson or a completion flag | The firmware's flash writing, when the flash is free |
-| **Forget** | The firmware tells the player when the pack's place was erased or written again | Where a sample slot is cleared or filled |
-| **A message** | One kind of message in the firmware's own USB protocol by which a computer leads a lesson: show this card, set these lights, fill this frame; and by which the FM-1 asks the computer for a lesson | Where the firmware takes a message from its editor apart |
-| **A note** | Play a note on the track that is selected, and stop it (for "play" and "echo") | The firmware's own note on and off |
-| **The start** | The first card after power-up: "Ready for a lesson?", with `[OCT-]` to just play and `[OCT+]` to start | In place of, or after, the firmware's start screen |
+| **Runtime tick** | Called once each round of the main loop, with the time. Everything the player does happens here | The main loop |
+| **Lesson pack access** | Where the lesson pack is in the flash and how long it is, readable in place. Nothing when there is none | The firmware's sample or file storage; the pack starts with its own mark |
+| **Save progress** | Store and recover the progress promised by this fit, such as the selected lesson or a completion flag | The firmware's flash writing, when the flash is free |
+| **Pack invalidation** | The firmware tells the player when the pack's place was erased or written again | Where a sample slot is cleared or filled |
+| **USB message** | One kind of message in the firmware's own USB protocol by which a computer leads a lesson: show this card, set these lights, fill this frame; and by which the FM-1 asks the computer for a lesson | Where the firmware takes a message from its editor apart |
+| **Note playback** | Play a note on the track that is selected, and stop it (for "play" and "echo") | The firmware's own note on and off |
+| **Startup screen** | The first card after power-up: "Ready for a lesson?", with `[OCT-]` to just play and `[OCT+]` to start | In place of, or after, the firmware's start screen |
 
 These capabilities can be fitted independently. Gesture-only steps can finish on input. A musical check also needs the state that the instrument actually produced.
 
@@ -102,10 +101,10 @@ progress area. Another option is a separate writable progress sector. For either
 
 | Hook | What it does |
 |---|---|
-| **Which page** | A number for the page that is showing, the layer held included (`[FX]` held is its own page). `port/WORDS.md` gives each number the name the screen shows |
-| **A dial** | For a knob, what its dial reads **on the page that is showing now**: a number, or "nothing" when the knob does nothing here or the firmware cannot say |
+| **Active page** | A number for the page that is showing, the layer held included (`[FX]` held is its own page). `port/WORDS.md` gives each number the name the screen shows |
+| **Parameter value** | For a knob, what its dial reads **on the page that is showing now**: a number, or "nothing" when the knob does nothing here or the firmware cannot say |
 
-The SLOOP 2.8.5 fit first implemented these hooks for the NOTES page. The fit reads the displayed box number
+For a concrete example, the SLOOP 2.8.5 integration exposes these hooks for the NOTES page. The fit reads the displayed box number
 and whether each of the first sixteen bass boxes contains a note start. The SLOOP fit uses the first
 valid reading as its starting point. For a compound instruction the frame and key hint follow the visible
 box while completion checks the written pattern. That distinction matters when the instrument moves the
@@ -124,15 +123,15 @@ Hardware experience with accelerated turns is why the distinction matters. Rapid
 
 Add observations and setup operations as needed. These are examples of responsibilities a fit can implement:
 
-| Hook | What it does | Teachie Beachie's words on SLOOP 3, as examples |
+| Hook | What it does | Example lesson commands from the SLOOP 3 reference |
 |---|---|---|
-| **Is it true?** | A yes or no about the firmware | `playing`, `stopped`, `recording`, `track is drums`, `drums has KICK on boxes 1 5 9 13`, `lead muted` |
-| **A number** | A number to compare | `tempo above 135`, `lead delay above 50`, `drums has 8 notes or more`, `2 patterns or more` |
-| **Set it up** | Make the FM-1 ready for a lesson, with nothing to see | `song HOUSE ONE section C`, `drums empty`, `mute lead chords`, `track drums`, `page TRACKS`, `tempo 100`, `play`, `stop` |
+| **Boolean state check** | A yes or no about the firmware | `playing`, `stopped`, `recording`, `track is drums`, `drums has KICK on boxes 1 5 9 13`, `lead muted` |
+| **Numeric state check** | A number to compare | `tempo above 135`, `lead delay above 50`, `drums has 8 notes or more`, `2 patterns or more` |
+| **Setup operation** | Make the FM-1 ready for a lesson, with nothing to see | `song HOUSE ONE section C`, `drums empty`, `mute lead chords`, `track drums`, `page TRACKS`, `tempo 100`, `play`, `stop` |
 
 `reference/teachie-beachie-sloop3/app/tp_course.h` lists Teachie Beachie's (the `CC_`, `CN_` and `CS_` numbers), and the [reference vocabulary](../reference/teachie-beachie-sloop3/tutorial/lessons/README.md) says what each means. A fit's own list is `port/WORDS.md`.
 
-Reuse an existing supported dial or state check before adding a new word. Where a condition depends on a sounding chord or a saved section, bind the actual instrument state and document when it is valid.
+Reuse an existing supported parameter or state check before adding a new lesson command. Where a condition depends on a sounding chord or a saved section, bind the actual instrument state and document when it is valid.
 
 ## Rules for a fit
 
@@ -140,6 +139,5 @@ Reuse an existing supported dial or state check before adding a new word. Where 
 - **Keep upstream edits small and identifiable.** Record patched files or snapshot differences and route firmware-specific behavior through the fit.
 - **Keep expensive work outside the real-time audio and input paths.** Bound any callbacks used to observe input or sounding notes. Measure the load with the
   lesson that draws most, on a real FM-1: a simulated one may report no load at all.
-- **Code that runs once a round can be small and slow.** Teachie Beachie's player sits in the slow part of the flash
-  and is built for size.
+- **Optimize for the target's constraints.** Foreground code outside timing-critical paths can prioritize size where measurements show that performance remains acceptable. The historical SLOOP 3 implementation is one example.
 - **Every hook's cost is measured** when it goes in, and written into `port/ROOM.md`.

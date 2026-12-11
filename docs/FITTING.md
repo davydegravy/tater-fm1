@@ -1,16 +1,18 @@
 # Fitting TATER to a firmware
 
-For the assistant. Work through the stages in order. At the end of each stage, show the contributor what it proved and wait for their approval to continue unless they already authorized the next stage. Write what you found into `port/` as you go, so that another assistant could pick the work up from
-the files alone.
+This guide is for anyone bringing TATER to another FM-1 firmware, either directly or with a coding assistant. Work through the stages in order and record the results in `port/` so other contributors can reproduce the integration.
+
+**Working with a coding assistant:** Show the contributor what each stage established and obtain approval before moving on unless the next stage is already authorized.
 
 Start from the shared [player](../player/) and [tools](../tools/). Check whether the chosen firmware already has a fit before creating a repository. Agree on the first useful result. One small, editable lesson that teaches a real action, can be replaced without reflashing and leaves the instrument playable is a valid deliverable. A larger course, a computer-led mode and a web installer are separate choices.
 
-## Stage 0: read, and ask
+<a name="stage-0-read-and-ask"></a>
+## Stage 0: scope and prerequisites
 
 1. Read `LOCAL.md`, `docs/DESIGN.md`, `docs/HOOKS.md`, `docs/ROOM.md`.
 2. Ask question 1 of `docs/QUESTIONS.md`. Then read the firmware's README, manual, build notes, license and
    changelog. Find: how it is built, how it is tested without an FM-1, how it is installed, how often it changes.
-3. Ask questions 2 to 5.
+3. Use questions 2 to 5 to establish the test scope, hardware access and build environment. Skip optional lesson-authoring questions when the goal is only the firmware integration.
 
 **Stop and show:** a short summary of the firmware in plain words: what it is, its license, how it is built, what
 looks easy and what looks hard. Say now if it cannot be done (no source, no build, no place for lessons).
@@ -26,16 +28,17 @@ looks easy and what looks hard. Say now if it cannot be done (no source, no buil
 
 **Stop and show:** the build's result, the tests' result, and the firmware running on the computer.
 
-## Stage 2: the room
+<a name="stage-2-the-room"></a>
+## Stage 2: hardware and storage capacity
 
-Follow `docs/ROOM.md`: measure the three rooms, and if something has to go, ask question 6. Then ask question 7
-(where the lessons live).
+Follow [the hardware and storage guide](ROOM.md): measure application flash, RAM and lesson storage. If any feature must be removed, ask question 6. Then establish lesson storage using question 7.
 
-**Stop and show:** the rooms before and after, and what was left out.
+**Stop and show:** the measured capacities before and after, and any approved feature removals.
 
-## Stage 3: find the seams
+<a name="stage-3-find-the-seams"></a>
+## Stage 3: identify integration points
 
-A seam is a place in the firmware where a hook goes. Use [the hook guide](HOOKS.md) to identify the subset the first lesson needs, and write it
+An integration point is a location in the firmware where a TATER hook is connected. Use [the hook guide](HOOKS.md) to identify the subset the first lesson needs, and write it
 into `port/SEAMS.md`: the hook, the file and line, and one sentence on what the firmware does there. Change nothing
 yet.
 
@@ -48,7 +51,7 @@ Look for the following responsibilities. Some firmware needs new handling at the
 - where a USB message from a computer is taken apart;
 - where a lesson may safely be written and read back. Check all stock user data, both copies of saved objects, updater cleanup, reset behavior and progress storage. A blank area in one flash image is insufficient evidence.
 
-**Stop and show:** the list, and any hook with no clear seam.
+**Stop and show:** the list, and any hook without a clear integration point.
 
 ## Stage 4: level 1, end to end
 
@@ -56,13 +59,15 @@ Connect a minimal lesson end to end. Use the actual gesture the lesson teaches. 
 
 Test a normal pack transfer, a wrong fit or unsupported format, insufficient space, interrupted writes and recovery. Verify identity and compatibility before erasing. Validate length, offsets, checksums and allowed checks before using uploaded data. Stop playback or suspend conflicting writes when the fit requires it. Account separately for packed content and mutable progress. A failed replacement must never expose partially written data as a valid lesson. Tell authors whether progress survives resending.
 
-**Show:** the fitted target build, a run from the pack, captures of the tested screens and controls, the measured room and the limits of the tests. Check computer-led playback if the fit provides it. For a real FM-1 trial, follow the hardware precautions below.
+**Show:** the fitted target build, a run from the pack, captures of the tested screens and controls, the measured hardware and storage usage, and the limits of the tests. Check computer-led playback if the fit provides it. For a real FM-1 trial, follow the hardware precautions below.
 
-## Stage 5: level 2, the dials
+<a name="stage-5-level-2-the-dials"></a>
+## Stage 5: level 2, page and parameter state
 
 Bind the page and knob actions needed by the test lesson. Record the turn direction, displayed value if available, what fills the outlined knob and what actually completes the step. Test wrong direction, reversal, already at target and a hidden or disabled control. For a counted turn combined with a state check, reaching the count alone must not bypass the state check. See [the rule for knobs](HOOKS.md#the-rule-for-knobs).
 
-## Stage 6: level 3, as lessons need it
+<a name="stage-6-level-3-as-lessons-need-it"></a>
+## Stage 6: level 3, musical state and setup
 
 Add only the musical checks and setups that people will use. Document their spellings, effects on the working song and saved data, restore behavior, supported runtime version and storage cost. Protect the learner’s work on exit, after a wrong key and when a setup would overwrite it. Keep raw test observations local. There is no need to author a course to finish the integration.
 
@@ -94,11 +99,7 @@ not find what a hand finds.
 ## When the firmware's next version comes
 
 1. Update the pinned submodule and reapply the patches, or update the recorded snapshot and its manifest. Review the marked changes and rebuild the stock baseline for the new version.
-2. Build, and measure the rooms again. If the room is gone, go back to `docs/ROOM.md` and ask.
-3. Go through `port/SEAMS.md`: is each seam still where it was?
+2. Build and measure application flash, RAM and storage again. If capacity is insufficient, follow [the hardware and storage guide](ROOM.md) and obtain approval for any changes.
+3. Review the integration points in `port/SEAMS.md` against the new upstream revision.
 4. Run the three checks. Each lesson that stops shows a move that changed. List them before changing any lesson.
 5. Show the person the list: the firmware's change, the lessons it touches, your suggestion for each.
-
-`reference/teachie-beachie-sloop3/TEACHIE-BEACHIE.md` and Teachie Beachie's own `tutorial/UPGRADE-3.4.2.md` (in its
-repository) are the record of one such move, from SLOOP 3.3.7 to 3.4.2. It took five working days and went through
-every one of thirty lessons.
