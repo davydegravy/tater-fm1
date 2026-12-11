@@ -1,22 +1,23 @@
 # Making room
 
-For the assistant. FM-1 firmwares are nearly full, and the lesson player needs room in three places. Often something
-of the firmware has to be left out. **The person chooses what.** This is how to find out what could go, how to ask,
+For the assistant. FM-1 firmwares are nearly full, and the lesson player needs room in three places. An integration may fit without removing any feature. Measure before proposing cuts. **The person chooses what.** This is how to find out what could go, how to ask,
 and how to write the choice down.
 
 ## The three rooms
 
 | Room | What the player needs | How to measure what is free |
 |---|---|---|
-| **Code** (the firmware's own slot in the flash) | About 9 KB with all three levels as Teachie Beachie has them (measured). About 5 KB of that is free of SLOOP, so level 1 alone should be near 5 KB (an estimate until the player is split) | From the build: the linker's map, or the size the build prints. Without a build: from the published package (below) |
-| **Memory** (RAM) | Under 1 KB (Teachie Beachie: 557 bytes) | Only from a build. Some firmwares have several pools; find the one the player's variables land in |
-| **Lessons** (a place in the flash outside the code) | The pack: the lessons' words, the font, a start picture. Measure it with the packer; it is tens of KB | From the firmware's manual and code: its sample slots, their size, what else uses them |
+| **Code** | The target application and any embedded assets. Linker and package overheads vary by target. | Compare the same sections in unchanged and fitted builds. Separate the boot stub, application and package padding. |
+| **Memory** | Static state, render and transfer buffers, and any reserved pool headroom. | Inspect ordinary RAM, RAM-resident code, NOINIT and buffer pools separately. Free bytes in one may be unusable in another. |
+| **Lessons** | The full validated payload, its font and resources, headers and independently writable progress. | Measure real packs. Check erase-sector boundaries, user content, redundant object copies, reset and updater behavior. |
+
+Measure pack and progress storage separately. For sample-backed storage, refuse slots with personal sounds or kits. For a reserved flash region, check the entire address range against stock objects, redundant copies, updater scanning and erase paths. Reject layouts that can be mistaken for an updater record. Verify that interrupted transfers and progress writes cannot touch adjacent data.
 
 Measure all three on the firmware **built unchanged**, before any of TATER is in it. Write the numbers into
 `port/ROOM.md`. Leave a margin: do not plan to fill the code room to the last byte, because the firmware's next
 version will be bigger. Ask for at least 1 KB spare after everything is in.
 
-**Code room from a package, when there is no build yet.** In the Felucca family the application sits in a slot of
+**Code room from a package, when there is no build yet.** For the pinned SLOOP 2.8.5 package the application sits in a slot of
 581,564 bytes, filled up with `FF`. Reading a `.fwsc` package back gives the image's size: take out the 20 marker
 bytes (byte 47 of each of the first 20 blocks of 48), find `flash.bin` at `0x400`, undo the SFC cipher on the area
 from `0x4000` with the chip key, take the slot at `0x120`, drop the `FF` at its end. Check this against the

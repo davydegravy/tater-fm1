@@ -27,21 +27,20 @@ A kid with a parent beside them, an adult beginner, someone who knows grooveboxe
 age.
 
 **3. What should a learner be able to do at the end?**
-Three to five things, in their words ("make a beat", "save a song", "design a sound").
+For an integration alone, choose one observable action and a clear result. For a course, ask for its learning goals ("make a beat", "save a song", "design a sound").
 *Homework:* read the firmware's manual first, so you can offer a list to pick from.
 *Why:* it decides which pages the lessons visit, and so which words the fit needs at level 3.
 
 **4. Do you have an FM-1 to try this on, and what does it run today?**
-*Why:* nothing counts as working until it ran on a real FM-1. *Then ask:* is there a backup of it? If not, the first
+*Why:* a build or emulator result can be reported on its own. Call hardware behavior verified only for the revision and scenario actually tried. *Then ask:* is there a backup of it? If not, the first
 job on the FM-1 is the backup (`docs/FITTING.md`, "On the real FM-1"). *Write the facts into `LOCAL.md`,* not into
 the repository. *Then ask when* they want the first trial on it: as soon as a card shows, or after more works on the
 simulated FM-1. Fewer installs is a fair wish: group what is tried into each one.
 
-**5. May I set up the tools to build this firmware on your computer?**
+**5. Where should the stock and fitted builds run?**
 *Homework:* read the firmware's build notes; say exactly what would be installed, where, and how big it is. Keep
 tools inside the repository's folder where that is possible, not installed on the system.
-*Recommend:* yes if the build notes are clear. If the tools cannot be had, say so now: without a build there is no
-fitting.
+*Recommend:* reuse a reproducible upstream build or a pinned CI runner when practical. Ask before installing tools locally. Record dependencies and artifact checksums so the contributor can reproduce the build.
 
 ## After the firmware builds unchanged
 
@@ -55,7 +54,7 @@ what the person loses if lessons take one. *Ask:* "The lessons can take sample s
 samples of your own, not eight. Is that all right?"
 
 **8. How far should the first version go?**
-*Recommend:* level 1 with one small lesson working on the real FM-1, then the rest (`docs/DESIGN.md`, "Three
+*Recommend:* one small lesson that exercises real firmware behavior, with physical testing as a separate milestone (`docs/DESIGN.md`, "Three
 levels"). Say what each level adds in terms of what a lesson can do.
 
 **9. What is it called, and what does the start screen say?**
@@ -63,6 +62,8 @@ The fitted firmware's name, and the words of the card a learner sees first ("Rea
 *Keep:* the firmware's own name and credit on the start screen and the install page.
 
 ## Before the lessons
+
+For a port-only contribution, answer these questions for the test lesson. A course and a public installer are optional.
 
 **10. New lessons, or lessons brought from somewhere?**
 If brought (Teachie Beachie's, for one): which, and may their words change where the firmware differs?

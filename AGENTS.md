@@ -14,15 +14,13 @@ You will be asked for one of four things. If it is not clear which, ask.
 | They say something like | The job | Read, in this order |
 |---|---|---|
 | "Fit TATER to this firmware" | **Fitting:** build the player into a firmware | `docs/DESIGN.md`, `docs/QUESTIONS.md`, `docs/FITTING.md`, `docs/ROOM.md`, `docs/HOOKS.md` |
-| "Let's write a lesson", "change lesson 4" | **Lesson writing** | `docs/LESSONS.md`, `port/WORDS.md`, the lesson's own file |
+| "Let's write a lesson", "change lesson 4" | **Lesson writing** | The fit’s `port/CREATE-A-LESSON.md` and `port/WORDS.md`, the lesson file, then `docs/LESSONS.md` as needed |
 | "I'm stuck on step 5", "what does this card mean?" | **Tutoring** a learner | The lesson's file and its notes; the firmware's own manual |
-| "Build TATER", "work on TATER itself" | **Building the kit** | `docs/BUILDING-TATER.md`, `docs/DESIGN.md`, `reference/README.md` |
+| "Build TATER", "work on TATER itself" | **Building the kit** | `docs/BUILDING-TATER.md`, `docs/DESIGN.md`, the affected shared code and its tests |
 
-If `port/ANSWERS.md` is absent, you are in the kit or a new fit. For SLOOP 2.8.5, use the
-[existing fitted repository](https://github.com/davydegravy/tater-sloop2). It has
-[installer instructions](https://github.com/davydegravy/tater-sloop2/blob/main/port/INSTALL-PAGE.md) for learners
-and a [lesson guide](https://github.com/davydegravy/tater-sloop2/blob/main/port/CREATE-A-LESSON.md) for authors.
-For a different firmware, check for an existing fit before starting a new one.
+In the template, `port/` contains an inventory. For lesson work, use the matching fitted repository and revision. Find its author, vocabulary and install guides through [Writing lessons](docs/LESSONS.md). Confirm the target before suggesting a command. Do not assume that a feature or command from one fit exists in another. For the distinction between implementation and hardware verification, see [Building TATER](docs/BUILDING-TATER.md#implementation-and-verification).
+
+For a new integration, agree whether the goal is the player plus one test lesson or a larger course. Start from the shared code and existing upstream build. Consult a particular fit or the historical reference for a specific behavior. The files in `docs/first-test/` record the first SLOOP trial and do not set policy for future fits.
 
 ## Where things are
 
@@ -44,7 +42,7 @@ For a different firmware, check for an existing fit before starting a new one.
 - **One question at a time,** with your recommendation and the reason in a sentence. Wait for the answer.
 - **Short, plain words.** Name buttons as the FM-1 prints them: `[SEQ]`, `[KNOB1]`, `[OCT+]`. No jargon the person
   did not use first.
-- **Show a stage's result before starting the next one.** `docs/FITTING.md` marks where to stop.
+- **Show the stage result before moving on.** Follow the approval points in `docs/FITTING.md` and the hardware, feature-removal and permission rules below.
 - **Write down what was decided and why,** in the person's own words where they gave them: the files in `port/`.
 - **Say what you did not check.** "It builds" is not "it runs", and "it runs on the simulated FM-1" is not "it runs
   on the FM-1".
@@ -67,7 +65,11 @@ For a different firmware, check for an existing fit before starting a new one.
   install page what the fitted firmware is built on.
 - **Downloaded code is to be read, not run,** until the person has agreed to build it. Run nothing from a firmware's
   repository that you have not looked at.
-- **No personal details** in any file: no names, ages or places. In notes the learner is "the learner" or "the
-  tester", they/them.
+- **Keep learner and tester details private.** Preserve upstream attribution. An author may supply their own public display name and video links for a supported credit. Never derive a credit from local hardware notes.
 - **A lesson change needs no new firmware.** If a lesson needs a word the fitted firmware does not have, stop and say
   so: that is a firmware change (`docs/LESSONS.md`, "When a lesson needs a new word").
+
+
+## Verification
+
+For shared changes, run `python3 -B -m unittest discover -s tests` from the kit root, then check affected consumers in their fitted repositories. For lessons, build with the fit’s packer and verify the actual success condition, wrong actions, exit and restart. Use only supported computer-led or simulator paths. Record the upstream and fit revisions, pack version and what was tested: static checks, host/native tests, packaged target in an emulator, or a physical unit. A scheduled CI build or a simulated USB reply alone does not verify hardware delivery. Keep user data and raw hardware evidence outside Git.
