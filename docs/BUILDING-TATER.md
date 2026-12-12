@@ -28,6 +28,8 @@ The [Markdown reader](../tools/tater_author.py) preserves the order of a step's 
 The full-course format, C4, retains the lesson directory, two font offsets and firmware-specific resource used by the earlier C2 and C3 formats. Each step stores its length, kind and flags, followed by tagged fields with lengths. The fit supplies the instructions for actions such as placing a kick. It checks each instruction against the pages, controls, tracks and storage it supports before executing a setup. The transfer also identifies the intended fit. See the [course writer](../tools/tater_course_stream.py) and [C directory reader](../player/course4_stream.h).
 
 
+For a C4 fit that combines independently authored packs, see [Collections from several creators](COLLECTIONS.md). The optional resource directory maps each lesson to its own music, byline and course. Run the collection tests with Node.js 18 or newer and a C compiler.
+
 For a smaller fit, reuse the [basic card reader](../player/course.h), [gesture matcher](../player/gesture.h) and [scene validation](../player/scene.h) and support only the fields needed by the test lesson. A fit can wrap these in its own versioned pack. The sender and reader must agree on the envelope, fit identity, validation and progress layout. Sharing Markdown or a scene format does not make finished packs interchangeable.
 
 ## Check a shared change

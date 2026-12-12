@@ -44,6 +44,8 @@ python3 -B tools/tater_pack.py --fit demo build/one-key.tater 01-one-key.md
 
 For a playable pack, use the matching firmware’s `port/CREATE-A-LESSON.md`: pass the numbered Markdown source to its packer, using the output extension and any assets it specifies. For multiple lessons, first confirm the fit supports a course and use the required sequence of lesson numbers. A shared packing check cannot validate a target’s musical vocabulary or its wire format.
 
+If the firmware supports [collections](COLLECTIONS.md#for-lesson-authors), you can submit a lesson with its own music and credits. Check that it still works when selected alone or after another creator’s lesson.
+
 1. Pack locally. Review the rendered prompts on the target display or emulator, including held controls and space for answers. Check that the visible part of the native screen shows what the learner needs.
 2. Play the lesson from the pack. Try a wrong input, then the correct one. Check that it advances, releases sounding notes, finishes, and exits to normal play. Where the fit also supports a computer-led player, exercise that path as well.
 3. Install matching fitted firmware if needed, using its own installation and backup instructions. With that firmware running normally, send the pack using its sender. Firmware installation and pack transfer are separate operations. Check whether sending a single lesson replaces the entire active pack and resets saved progress. Keep the previous pack if you want to restore its lessons. An interrupted replacement may require resending the whole pack.

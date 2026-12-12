@@ -22,6 +22,8 @@ In the template, `port/` contains an inventory. For lesson work, use the matchin
 
 For a new integration, agree on the required runtime capabilities and a small test lesson. Do not assume the contributor wants to author a course or publish lessons. For lesson authors, support tutorials, walkthroughs, musical exercises and guided jams without imposing a course structure. Start from the shared code and existing upstream build. Consult a particular fit or the historical reference for a specific behavior. The files in `docs/first-test/` record the first SLOOP trial and do not set policy for future fits.
 
+For collections from multiple creators, read [the collection guide](docs/COLLECTIONS.md). Check the fit’s pack version, score handling and compatibility checks before advising anyone to send a collection. Keep earlier pack support when updating an existing fit.
+
 ## Where things are
 
 | Path | What |
