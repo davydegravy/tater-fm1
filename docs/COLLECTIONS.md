@@ -25,6 +25,12 @@ Keep the existing lesson compiler, player, setup operations and sender. Bring ov
 
 For a collection, offer **All lessons**, **Browse by course** and **Browse by creator** as soon as the learner chooses **Start lesson**. Preserve the normal entry point for earlier packs. Use [SELECT] to move, [OCT+] to open the highlighted item and [OCT−] to return to the previous list. The lesson card uses **Begin**. With one course by a creator, open that creator’s lessons directly. With several, list only that creator’s courses and then only their lessons in the selected course. **Other lessons** groups entries with no byline. A number next to a course or creator counts its lessons.
 
+These 240 × 240 screens show the menu in an emulator with a 32-lesson test collection. The first 30 lessons have no byline. Selecting Artist One opens lesson 31 directly because that creator has a single course.
+
+| Lessons | Courses | Creators | Lesson card |
+| --- | --- | --- | --- |
+| ![Lessons with Browse by creator selected](images/collection-menu/root.png) | ![Three courses and their lesson counts](images/collection-menu/courses.png) | ![Two creators and Other lessons](images/collection-menu/creators.png) | ![Lesson 31 by Artist One with Back and Begin](images/collection-menu/resume.png) |
+
 ### Use the shared menu in a fit
 
 The [menu reader](../player/collection_menu.h) is independent of the display and storage drivers. It uses the same validated collection directory and keeps the original lesson numbers. An existing T4B1 collection works without repacking. Firmware compiled before the menu was added can still support collections with its earlier navigation.
