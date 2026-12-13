@@ -96,6 +96,14 @@ Provide reproducible build, test, pack and send instructions in the fit, plus it
 Then a person, on a real FM-1. The robot always turns exactly the clicks written and never overshoots, so it does
 not find what a hand finds.
 
+## Enable assisted lesson authoring
+
+A single smoke-test lesson can be enough for a new fit. To offer the full authoring workflow, carry over [the shared instructions](../skills/tater-lesson/SKILL.md) with their references and [the media tool](../tools/tater_media.py). Preserve the repository's .agents/skills/tater-lesson and .claude/skills/tater-lesson links or point the assistant at the shared file directly. Keep build/ ignored. Media preparation works independently of the instrument and requires no firmware video support.
+
+In port/AUTHORING.md, document what this firmware can observe and load, how to export without writes, how to inspect a song and isolate the intended music, and how to pack and test. Include one verified example. Explain any external sound dependencies, what a setup replaces and what the learner can safely undo. If music import is unavailable, support lessons from ideas or narration with the existing commands.
+
+Test one short narrated example with supplied captions, then a local speech model if available. Try a wrong action, verify a real success condition, inspect the display and check the music independently of the playthrough. For collections verify the selected lesson still points to the right backing. Describe the limits of each test. Keep firmware-specific binary formats, emulator controls and distribution commands in the fit.
+
 ## When the firmware's next version comes
 
 1. Update the pinned submodule and reapply the patches, or update the recorded snapshot and its manifest. Review the marked changes and rebuild the stock baseline for the new version.

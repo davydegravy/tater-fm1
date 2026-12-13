@@ -14,6 +14,7 @@ You will be asked for one of four things. If it is not clear which, ask.
 | They say something like | The job | Read, in this order |
 |---|---|---|
 | "Fit TATER to this firmware" | **Fitting:** build the player into a firmware | `docs/DESIGN.md`, `docs/QUESTIONS.md`, `docs/FITTING.md`, `docs/ROOM.md`, `docs/HOOKS.md` |
+| "Turn this performance into a lesson" | **Guided authoring** | [Lesson workflow](skills/tater-lesson/SKILL.md) and the fitted repository’s port/AUTHORING.md where provided |
 | "Let's write a lesson", "change lesson 4" | **Lesson writing** | The fit’s `port/CREATE-A-LESSON.md` and `port/WORDS.md`, the lesson file, then `docs/LESSONS.md` as needed |
 | "I'm stuck on step 5", "what does this card mean?" | **Tutoring** a learner | The lesson's file and its notes; the firmware's own manual |
 | "Build TATER", "work on TATER itself" | **Building the kit** | `docs/BUILDING-TATER.md`, `docs/DESIGN.md`, the affected shared code and its tests |
