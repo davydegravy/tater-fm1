@@ -57,7 +57,7 @@ You don't need to prepare a script, make a formal tutorial or know how to progra
 
 You don't even need to upload your video to YouTube. TATER includes tools for transcribing and processing videos locally.
 
-This workflow has been tested with TATER for SLOOP 2.8.5. Support depends on the firmware integration. The new video-authoring tools and corresponding instructions have not yet been published in this checkout.
+This workflow has been tested with TATER for SLOOP 2.8.5. Support depends on the firmware integration. The video-authoring tools are available on the `feature/lesson-authoring` branch. [Make a lesson from a video](https://github.com/davydegravy/tater-fm1/blob/feature/lesson-authoring/docs/LESSONS.md#make-a-lesson-from-a-video).
 
 ## Do you make YouTube videos?
 
