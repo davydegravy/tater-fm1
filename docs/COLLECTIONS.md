@@ -6,6 +6,8 @@ A collection groups selected lessons into one pack. Each contributor can keep th
 
 Follow the fitted firmware’s lesson guide. Start numbering your own lessons at 1. For a lesson that needs its own music, supply that score using the fit’s packer or put the music in its supported setup instructions. If the packer accepts one score per pack, make separate packs for different scores. Keep the editable lesson, credits and any assets together. Share only names, links and music you have permission to publish.
 
+For [lessons from recordings](LESSONS.md#make-a-lesson-from-a-video), assemble the verified packs. Keep raw exports, videos and transcripts out of the catalog. Check that each lesson still loads its intended backing at its new position, including after a lesson with different music.
+
 Include the matching `.credits.json` with a submitted pack. A lesson-specific credit takes priority over a course credit, then the catalog byline. The installer can show full names. Give people distinct short names in the FM-1 font. Embedded credit and video cards travel with the lessons containing them. Selecting only part of a course can omit its final credits page.
 
 Try each lesson by itself, then after a different creator’s lesson. The builder preserves the instructions, including any references to earlier lessons, previous song state and numbers written into prompts. Explain prerequisites. Warn learners before a setup can replace music and offer a way to leave first. Follow the fit’s backup instructions.

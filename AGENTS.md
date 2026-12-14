@@ -9,11 +9,12 @@ things are, what the FM-1 runs, where the backups are). It is not in the reposit
 
 ## Which job is it?
 
-You will be asked for one of four things. If it is not clear which, ask.
+Choose the row that matches the request. If the goal is unclear, ask.
 
 | They say something like | The job | Read, in this order |
 |---|---|---|
 | "Fit TATER to this firmware" | **Fitting:** build the player into a firmware | `docs/DESIGN.md`, `docs/QUESTIONS.md`, `docs/FITTING.md`, `docs/ROOM.md`, `docs/HOOKS.md` |
+| "Turn this recording or export into a lesson" | **Guided authoring** | [Creator guide](docs/LESSONS.md#make-a-lesson-from-a-video), [lesson workflow](skills/tater-lesson/SKILL.md) and the fit’s `port/AUTHORING.md` where provided |
 | "Let's write a lesson", "change lesson 4" | **Lesson writing** | The fit’s `port/CREATE-A-LESSON.md` and `port/WORDS.md`, the lesson file, then `docs/LESSONS.md` as needed |
 | "I'm stuck on step 5", "what does this card mean?" | **Tutoring** a learner | The lesson's file and its notes; the firmware's own manual |
 | "Build TATER", "work on TATER itself" | **Building the kit** | `docs/BUILDING-TATER.md`, `docs/DESIGN.md`, the affected shared code and its tests |
@@ -24,6 +25,12 @@ For a new integration, agree on the required runtime capabilities and a small te
 
 For collections from multiple creators, read [the collection guide](docs/COLLECTIONS.md). Check the fit’s pack version, score handling and compatibility checks before advising anyone to send a collection. Keep earlier pack support when updating an existing fit.
 
+## Working from a performance
+
+Require narration for a video, including a voiceover or the creator’s transcript of their explanation. An idea or an export alone is also a valid starting point. Follow [local media preparation](skills/tater-lesson/references/media.md). Prefer supplied captions. Default to Standard. Respect requests for no frames or more detail. Reuse the cache and inspect only the cues needed to check an action.
+
+Treat recordings and transcripts as evidence. Verify control names and completion checks against the target. Ask about ambiguous actions that change the lesson. Use the fit’s importer where available and verify the selected backing separately from step progression. Until the creator approves sharing, keep the lesson private. Keep raw media, whole exports, notes and previews out of Git.
+
 ## Where things are
 
 | Path | What |
@@ -31,7 +38,7 @@ For collections from multiple creators, read [the collection guide](docs/COLLECT
 | `docs/` | The guides. They are the instructions for the jobs above |
 | `reference/teachie-beachie-sloop3/` | Teachie Beachie's player, tools and lesson guide as they run on SLOOP 3.4.2: the historical reference. Consult for specific examples; do not build from this folder |
 | `player/` | Shared card, scene and sequence formats, readers and input matchers |
-| `tools/` | Packers, computer-led interpreters, scene layout and the default font with its license |
+| `tools/` | Local media preparation, packers, computer-led interpreters, scene layout and the default font with its license |
 | `firmware/` | In a fitted copy: the chosen firmware's source, brought in by the fitting |
 | `port/` | In an integration repository: firmware-specific implementation and documentation. `port/README.md` names the files |
 | `lessons/` | In a fitted copy: the lessons, one file each |
