@@ -78,6 +78,12 @@ class Collections(unittest.TestCase):
         self.build([self.first],'Over capacity')
 
     @unittest.skipUnless(shutil.which('cc'),'C compiler required')
+    def test_menu_navigation(self):
+        output = Path(self.tmp.name)/'menu'
+        subprocess.run(['cc','-std=c11','-I',ROOT/'player',ROOT/'tests/menu_navigation.c','-o',output],check=True)
+        subprocess.run([output],check=True)
+
+    @unittest.skipUnless(shutil.which('cc'),'C compiler required')
     def test_device_reader(self):
         output = Path(self.tmp.name)/'read'
         subprocess.run(['cc','-std=c11','-I',ROOT/'player',ROOT/'tests/read_collection.c','-o',output],check=True)
