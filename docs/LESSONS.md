@@ -1,14 +1,43 @@
 # Writing lessons
 
-You can make a TATER lesson without writing firmware code. Start with the repository for the firmware you want to teach. If you use Claude Code, Codex or another coding assistant, open that repository and ask it to help you make a lesson. Its authoring instructions and `port/WORDS.md` describe what the firmware supports.
+Open the TATER repository for the firmware you want to teach in Codex, Claude Code or another coding assistant. Tell it what you want someone to be able to play. A tutorial, a walkthrough, a musical exercise or a vibe session can be a single lesson. You can also [write the steps yourself](#a-lesson-file).
 
-A lesson can be a tutorial, a quick walkthrough, a musical exercise or a vibe session that lets someone follow along while you make music. You can use your own music, patterns, sounds or an existing video as the starting point. You don't need to make a course or explain every feature of the instrument.
+## Make a lesson from a video
 
-For example, you could ask your coding assistant:
+Record yourself making music on your FM-1 and talk through what you’re doing. Give your assistant the local video and, if the firmware supports it, an export of your music. You can start with a request like this.
 
-> Help me turn this jam into a TATER lesson so someone can recreate it on their FM-1. Use this firmware's lesson format and check the steps against the actual controls.
+> I made this groove on my FM-1. Here’s the video and my song export. Let the learner hear the finished groove, then guide them through making the beat. Keep my sounds and give them a chance to play along with the bass. Show me the lesson screens and tell me what you tested before we put it on my FM-1.
 
-You can also write lessons directly in Markdown. Use the target integration's authoring and installation guides to package and send them. You can publish a single lesson, or group several into a course where supported. Lessons that use existing runtime features do not need a firmware update.
+The assistant uses your narration to work out **how you played** and the export to check **what you made**. It writes editable steps, checks them against your firmware’s controls and builds a lesson pack. The FM-1 runs the lesson without needing the video.
+
+### What to record
+
+- **Talk through the actions.** A video needs narration. No script is necessary. Name the page, the button or knob and any value that matters. You can add a voiceover to an existing jam.
+- **Let us hear the change.** Explain a musical decision in your own words, then let the groove play for a few bars. Keep your voice clear above the music.
+- **Keep the screen and controls in view** if you’d like the assistant to check them. A steady shot helps it read small numbers.
+- **Export the version you want to teach.** Follow your firmware’s export instructions. Say whether you want the current edit or something you saved earlier. One export is usually enough. Another can help if you changed a sound or pattern halfway through and want to teach both versions.
+
+No recording? Describe the idea or start with an export alone. If you only have a music video without narration, you can still make a lesson from the music and your description of the technique.
+
+### How much video to review
+
+If you have captions of your narration, give the assistant the file along with the video. Downloaded SRT, VTT or SBV captions and copied transcripts with timestamps work. Otherwise the assistant can transcribe locally with FFmpeg and whisper.cpp. You don’t need to upload anything to YouTube or pay for a transcription service. Your coding assistant may send the excerpts it reviews to its model provider. Choose what you’re comfortable sharing.
+
+| Say this | What the assistant checks |
+| --- | --- |
+| “Skip the frames.” | **Off** uses your words, any exported music and the firmware’s instructions. |
+| “Make a lesson from this video.” | **Standard** starts with one image at each important moment it selects from the transcript. |
+| “Look closely at how I change the sound.” | **Detailed** checks up to three images per selected moment and can crop to the display or controls. |
+
+An untimed transcript works for text alone. Frame review needs timestamps. The assistant should ask about a gesture it can’t verify. A finished pattern can tell you where the notes landed, but it can’t tell you which buttons the musician pressed along the way.
+
+### Review your lesson
+
+Ask to see the screens and hear a preview if your firmware’s tools support one. Tell the assistant what to change in your own words. For example, “Keep the drums playing. Let me try the bass part twice before you show me the answer.” It can reuse the transcript and pictures when revising.
+
+Your firmware’s authoring guide describes which sounds and patterns can travel with a lesson. Ask what the learner will hear, what they’ll play themselves and whether loading the music replaces any of their work. If there’s no music importer, the assistant can still guide the learner through the supported actions.
+
+If the assistant needs directions, point it to the [lesson workflow](../skills/tater-lesson/SKILL.md) and its [media instructions](../skills/tater-lesson/references/media.md). In the fitted repository, look for `port/CREATE-A-LESSON.md`, `port/WORDS.md` and, where supplied, `port/AUTHORING.md`. This shared kit alone can’t build a playable pack for a particular firmware.
 
 ## A lesson file
 
@@ -48,8 +77,14 @@ If the firmware supports [collections](COLLECTIONS.md#for-lesson-authors), you c
 
 1. Pack locally. Review the rendered prompts on the target display or emulator, including held controls and space for answers. Check that the visible part of the native screen shows what the learner needs.
 2. Play the lesson from the pack. Try a wrong input, then the correct one. Check that it advances, releases sounding notes, finishes, and exits to normal play. Where the fit also supports a computer-led player, exercise that path as well.
-3. Install matching fitted firmware if needed, using its own installation and backup instructions. With that firmware running normally, send the pack using its sender. Firmware installation and pack transfer are separate operations. Check whether sending a single lesson replaces the entire active pack and resets saved progress. Keep the previous pack if you want to restore its lessons. An interrupted replacement may require resending the whole pack.
-4. With the owner’s approval, try on hardware and report what was actually tested. Keep raw observations in ignored `port/HARDWARE-TEST-NOTES.md` and attachments under `build/`.
+3. With the owner’s permission, install matching fitted firmware if needed, following its backup and recovery instructions. With that firmware running normally, send the pack using its sender. Firmware installation and pack transfer are separate operations. Check whether sending a single lesson replaces the entire active pack and resets saved progress. Keep the previous pack if you want to restore its lessons. An interrupted replacement may require resending the whole pack.
+4. Test the lesson on the instrument with the owner’s approval and report what was actually tested. Keep raw observations in ignored `port/HARDWARE-TEST-NOTES.md` and attachments under `build/`.
+
+## Share a lesson
+
+Keep an editable copy outside the temporary build folder. Share the numbered source, the music the lesson needs, the compatible pack, a title and a short description. Add the author’s chosen credit, any public video or channel links the fit supports, and attribution for music and sounds. Record the firmware version, which checks passed and what still needs a real FM-1. A single lesson can stand on its own or join a [collection](COLLECTIONS.md#for-lesson-authors).
+
+Review what the pack actually includes. A saved project can contain muted tracks or sounds the listener never hears. Leave out unrelated music, backups, raw recordings, transcripts and private review files. Get the creator’s approval before sharing anything.
 
 ## What makes a lesson good
 

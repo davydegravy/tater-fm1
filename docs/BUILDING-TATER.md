@@ -12,6 +12,7 @@ This repository contains reusable C player code in [player/](../player/), Python
 
 | Shared framework | Supplied by each firmware integration |
 | --- | --- |
+| [Lesson workflow](../skills/tater-lesson/SKILL.md), caption import, local transcription, selected frames and review notes | Read-only music export, selection of the intended parts, validation of the packed music and playback checks |
 | Reading numbered steps, hints and replies from Markdown | Names and meanings of the instrument's tracks, pages, dials, effects and musical actions |
 | Layout of cards, strips and outlined controls using the bundled [lesson font](../tools/assets/fonts/) | Drawing the result on its display, reading controls and setting panel lights |
 | Course records, scene bounds, gesture matching and sequencing | Playing notes, observing the musical clock, checking a lesson's conditions and setting up its song |
@@ -39,5 +40,7 @@ From this kit’s root, run:
 ```sh
 python3 -B -m unittest discover -s tests
 ```
+
+The [media tests](../tests/test_tater_media.py) cover caption formats and errors. With FFmpeg and FFprobe available they also use a short generated clip to check frame selection, the cache and review reporting. A skipped video test leaves that path unverified. These tests use supplied captions. Test actual speech recognition separately with a local model and known narration. Follow [the fitting guide](FITTING.md#enable-assisted-lesson-authoring) for a complete trial.
 
 The suite checks Markdown fields, scene and course encoding, fonts and credits. With a C compiler on the path it also checks that the device reader accepts the Python writer’s output and rejects truncated data. Follow shared changes with the affected fit’s packer and runtime tests. Use the affected fit’s workflow for its dependencies, packer, target build and device tests.
