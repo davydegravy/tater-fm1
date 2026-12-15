@@ -2,11 +2,19 @@
 
 This guide is for anyone bringing TATER to another FM-1 firmware, either directly or with a coding assistant. Work through the stages in order and record the results in `port/` so other contributors can reproduce the integration.
 
-[How much effort does it take to port TATER?](../README.md#how-much-effort-does-it-take-to-port-tater)
-
 **Working with a coding assistant:** Show the contributor what each stage established and obtain approval before moving on unless the next stage is already authorized.
 
 Start from the shared [player](../player/) and [tools](../tools/). Check whether the chosen firmware already has a fit before creating a repository. Agree on the first useful result. One small, editable lesson that teaches a real action, can be replaced without reflashing and leaves the instrument playable is a valid deliverable. A larger course, a computer-led mode and a web installer are separate choices.
+
+## How much effort does it take to port TATER?
+
+With the help of an AI coding assistant, porting TATER to a new firmware can be surprisingly approachable.
+
+For example, our CoralFlower port went from an untouched copy of the firmware to its first working interactive lesson in the emulator in about two hours. Over the next few days, we expanded support to include the synthesizer, effects, sequencer, recording, backing music and lesson collections, and tested the result on a physical FM-1.
+
+Much of the work involves teaching TATER how the new firmware works, what its controls do and how to recognize when a learner has accomplished something. The shared toolkit already provides much of the underlying infrastructure.
+
+Every firmware is different, but a good way to start is with one simple musical lesson and build from there.
 
 <a name="stage-0-read-and-ask"></a>
 ## Stage 0: scope and prerequisites
