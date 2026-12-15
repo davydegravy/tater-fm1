@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffcba4">
+<title>TATER for the M-VAVE FM-1 · Interactive music lessons</title>
+<meta name="description" content="Learn to make music on the M-VAVE FM-1 with TATER. Choose interactive lessons for SLOOP or CoralFlower in English or French, or create a lesson of your own.">
+<meta name="google-site-verification" content="mZYUYP5fG5a_k2BRipwNVD2dK45-sv5BWDoRkb3FX6A">
+<link rel="canonical" href="https://davydegravy.github.io/tater-fm1/">
+<link rel="icon" type="image/png" sizes="64x64" href="tater-icon.png">
+<style>
+@font-face { font-family: "Google Sans"; src: url("lesson-sans.woff") format("woff"); font-weight: 400 700; font-display: swap; }
+* { box-sizing: border-box; }
+body { background: #ffcba4; color: #960000; font: 18px/1.5 "Google Sans", system-ui, sans-serif; margin: 0; }
+main { max-width: 52rem; margin: auto; padding: clamp(2rem, 6vw, 4rem) clamp(1.2rem, 5vw, 3rem); }
+header { display: flex; align-items: center; gap: 1.6rem; margin-bottom: 2.4rem; }
+img { width: 24%; height: auto; }
+h1, h2 { margin: 0; line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(1.45rem, 3.5vw, 1.9rem); }
+p { margin: .65rem 0 0; }
+header p { font-size: 1.13rem; }
+section, footer { border-top: 1px solid #d57a62; padding: 1.6rem 0; }
+a { color: inherit; font-weight: 600; text-underline-offset: .17em; }
+a:hover { color: #630000; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+ul { margin: 1.4rem 0 0; padding: 0; list-style: none; }
+li + li { margin-top: 1.25rem; }
+li a { font-size: 1.17rem; }
+li p { margin: .15rem 0 0; }
+footer { font-size: .88rem; }
+@media (max-width: 560px) { header { display: block; } img { width: 7rem; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="tater.png" alt="" width="1254" height="1254">
+  <div>
+    <h1>TATER for the M-VAVE FM-1</h1>
+    <p>Learn to make music right on your FM-1. TATER lights up the keys, shows you what to play and waits for you to try it.</p>
+  </div>
+</header>
+<section>
+  <h2>Choose your lessons</h2>
+  <p>Open an installer to get the firmware and send lessons over USB. Both courses are available in English and French.</p>
+  <ul>
+    <li><a href="https://davydegravy.github.io/tater-sloop2/webapp/installer/">TATER for SLOOP 2.8.5</a>
+      <p>Start with a drum beat and arrange a complete song in 30 lessons.</p></li>
+    <li><a href="https://davydegravy.github.io/tater-coralflower-8.0.1-fm1/">TATER for CoralFlower 8.0.1</a>
+      <p>Explore chords and play along with 30 CoralFlower Basics lessons.</p></li>
+  </ul>
+</section>
+<section>
+  <h2>Make your own lesson</h2>
+  <p>Have a beat, a chord progression or a trick to share? The open-source <a href="https://github.com/davydegravy/tater-fm1">TATER kit</a> helps you turn it into an interactive lesson or bring TATER to another FM-1 firmware.</p>
+</section>
+<footer>TATER stands for Tutorial Authoring Toolkit and Execution Runtime. <a href="GoogleSans-OFL.txt">Font license</a></footer>
+</main>
+</body>
+</html>
