@@ -22,10 +22,8 @@ A tater is an existing FM-1 firmware with the TATER lesson player built in.
 
 Install the firmware once, then add compatible lessons over USB without reflashing. A lesson that requires new runtime features may need a firmware update. Unplug your FM-1 and take your lessons wherever you go.
 
-- [TATER for SLOOP 2.8.5](https://github.com/davydegravy/tater-sloop2)
-- TATER for CoralFlower *(currently in development)*
-
-The SLOOP repository is currently private and requires access.
+- [TATER for SLOOP 2.8.5](https://davydegravy.github.io/tater-sloop2/webapp/installer/)
+- [TATER for CoralFlower 8.0.1](https://davydegravy.github.io/tater-coralflower-8.0.1-fm1/)
 
 Not seeing your favorite firmware? Grow your own tater.
 
