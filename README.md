@@ -83,6 +83,16 @@ The goal is to reuse as much of TATER as possible rather than reinventing the tu
 
 You'll need firmware source under a license that permits changes, room for the player, and storage space for lessons on the FM-1.
 
+### How much effort does it take to port TATER?
+
+With the help of an AI coding assistant, porting TATER to a new firmware can be surprisingly approachable.
+
+For example, our CoralFlower port went from an untouched copy of the firmware to its first working interactive lesson in the emulator in about two hours. Over the next few days, we expanded support to include the synthesizer, effects, sequencer, recording, backing music and lesson collections, and tested the result on a physical FM-1.
+
+Much of the work involves teaching TATER how the new firmware works, what its controls do and how to recognize when a learner has accomplished something. The shared toolkit already provides much of the underlying infrastructure.
+
+Every firmware is different, but a good way to start is with one simple musical lesson and build from there.
+
 [Get started](docs/FITTING.md)
 
 ## Under the potato

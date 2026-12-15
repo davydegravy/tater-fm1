@@ -2,6 +2,8 @@
 
 This guide is for anyone bringing TATER to another FM-1 firmware, either directly or with a coding assistant. Work through the stages in order and record the results in `port/` so other contributors can reproduce the integration.
 
+[How much effort does it take to port TATER?](../README.md#how-much-effort-does-it-take-to-port-tater)
+
 **Working with a coding assistant:** Show the contributor what each stage established and obtain approval before moving on unless the next stage is already authorized.
 
 Start from the shared [player](../player/) and [tools](../tools/). Check whether the chosen firmware already has a fit before creating a repository. Agree on the first useful result. One small, editable lesson that teaches a real action, can be replaced without reflashing and leaves the instrument playable is a valid deliverable. A larger course, a computer-led mode and a web installer are separate choices.
